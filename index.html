@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Био — Gentleman</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: black;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      overflow: hidden;
+    }
+    .background {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.6;
+      z-index: 0;
+    }
+    .container {
+      position: relative;
+      text-align: center;
+      max-width: 600px;
+      padding: 20px;
+      z-index: 1;
+    }
+    .avatar {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      border: 4px solid white;
+      margin-bottom: 20px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.7);
+    }
+    .bio {
+      background: rgba(0,0,0,0.6);
+      padding: 20px;
+      border-radius: 16px;
+      font-size: 18px;
+      line-height: 1.4;
+      white-space: pre-line;
+    }
+    .lang {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      z-index: 10;
+    }
+    .lang button {
+      background: rgba(255,255,255,0.2);
+      border: none;
+      padding: 8px 12px;
+      margin: 2px 0;
+      border-radius: 12px;
+      cursor: pointer;
+      color: white;
+      font-size: 16px;
+    }
+    .lang button:hover {
+      background: rgba(255,255,255,0.35);
+    }
+    .lang-menu {
+      margin-top: 8px;
+      display: none;
+      flex-direction: column;
+      position: absolute;
+      right: 0;
+      top: 100%;
+      background: rgba(0,0,0,0.9);
+      border-radius: 12px;
+      padding: 5px;
+      z-index: 20;
+    }
+    .lang.open .lang-menu {
+      display: flex;
+    }
+  </style>
+</head>
+<body>
+  <img src="public/eb1144cf3e43181333b5dac0eb814b10.gif" alt="Banner" class="background">
+
+  <div class="lang">
+    <button id="lang-btn">🌐 🇷🇺</button>
+    <div class="lang-menu">
+      <button onclick="setLang('ru')">🇷🇺 Русский</button>
+      <button onclick="setLang('ua')">🇺🇦 Українська</button>
+      <button onclick="setLang('en')">🇬🇧 English</button>
+      <button onclick="setLang('es')">🇪🇸 Español</button>
+    </div>
+  </div>
+
+  <div class="container">
+    <img src="public/naturanaut.jpg" alt="Avatar" class="avatar">
+    <p id="bio-text" class="bio"></p>
+  </div>
+
+  <script>
+    const translations = {
+      ru: "Привет, я Джентльмен, это не просто моя кличка, это моё всё. Это мой стиль, это моя жизнь, это мой характер, это часть меня. Я начинаю свой путь в кодинге, пишу полезные скрипты, делаю сайты, делюсь знаниями с другими. Я вежливый, но это не означает что я всегда и со всеми добрый. Я могу сделать всё что я захочу, и никто мне в этом не способен помешать. Разбираюсь в осинте, поиске данных, и прочей движухой, для меня это больше как хобби. Я всегда готов всем помочь с любыми проблемами, я делаю всё бескорыстно и по личному желанию.",
+      ua: "Привіт, я Джентльмен, це не просто моє прізвисько, це моє все. Це мій стиль, це моє життя, це мій характер, це частина мене. Я починаю свій шлях у кодингу, пишу корисні скрипти, роблю сайти, ділюся знаннями з іншими. Я ввічливий, але це не означає, що я завжди і з усіма добрий. Я можу зробити все, що захочу, і ніхто не здатний мені завадити. Розбираюся в осінті, пошуку даних та іншій двіжусі, для мене це більше як хобі. Я завжди готовий допомогти всім з будь-якими проблемами, я роблю все безкорисливо і за власним бажанням.",
+      en: "Hello, I am Gentleman, this is not just my nickname, this is my everything. It’s my style, my life, my character, it’s a part of me. I am starting my journey in coding, writing useful scripts, building websites, and sharing knowledge with others. I am polite, but that doesn’t mean I am always kind to everyone. I can do whatever I want, and no one can stop me. I am skilled in OSINT, data searching, and other related stuff — for me it’s more of a hobby. I am always ready to help anyone with any problems, I do everything selflessly and out of my own will.",
+      es: "Hola, soy Gentleman, esto no es solo mi apodo, es mi todo. Es mi estilo, mi vida, mi carácter, es parte de mí. Estoy comenzando mi camino en la programación, escribiendo scripts útiles, creando sitios web y compartiendo conocimientos con otros. Soy educado, pero eso no significa que siempre sea amable con todos. Puedo hacer lo que quiera, y nadie puede detenerme. Me manejo en OSINT, búsqueda de datos y otros movimientos, para mí es más un pasatiempo. Siempre estoy listo para ayudar a todos con cualquier problema, lo hago desinteresadamente y por voluntad propia."
+    };
+
+    let currentLang = localStorage.getItem("bio-lang") || "ru";
+
+    function setLang(lang) {
+      currentLang = lang;
+      localStorage.setItem("bio-lang", lang);
+      document.getElementById("bio-text").innerText = translations[lang];
+      document.getElementById("lang-btn").innerText =
+        (lang === "ru" ? "🌐 🇷🇺" :
+         lang === "ua" ? "🌐 🇺🇦" :
+         lang === "en" ? "🌐 🇬🇧" : "🌐 🇪🇸");
+      document.querySelector(".lang").classList.remove("open");
+    }
+
+    document.getElementById("lang-btn").addEventListener("click", () => {
+      document.querySelector(".lang").classList.toggle("open");
+    });
+
+    setLang(currentLang);
+  </script>
+</body>
+</html>
